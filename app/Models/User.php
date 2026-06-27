@@ -9,9 +9,11 @@ use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['name', 'email', 'password'])]
+#[Fillable(['name', 'email', 'password', 'roleid', 'status'])]
 #[Hidden(['password', 'remember_token'])]
+
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
@@ -29,4 +31,39 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+    public function role()
+{
+    return $this->belongsTo(Role::class);
 }
+
+public function hasRole(string $role): bool
+{
+    return $this->role && $this->role->name === $role;
+}
+
+public function isSuperAdmin(): bool
+{
+    return $this->hasRole('super_admin');
+}
+
+public function isAdmin(): bool
+{
+    return $this->hasRole('admin');
+}
+
+public function isTeacher(): bool
+{
+    return $this->hasRole('teacher');
+}
+
+public function isParent(): bool
+{
+    return $this->hasRole('parent');
+}
+
+public function isStudent(): bool
+{
+    return $this->hasRole('student');
+}
+}
+
