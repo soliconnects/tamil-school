@@ -1,28 +1,93 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    @include('partials.head')
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>
+    Tamil School ERP
+</title>
+
+
+<link rel="stylesheet"
+href="{{ asset('adminlte/dist/css/adminlte.min.css') }}">
+
+
+<link rel="stylesheet"
+href="{{ asset('adminlte/plugins/fontawesome-free/css/all.min.css') }}">
+
+
 </head>
 
-<body class="hold-transition sidebar-mini layout-fixed">
+
+<body class="hold-transition sidebar-mini">
+
 
 <div class="wrapper">
 
-    @include('partials.navbar')
 
-    @include('partials.sidebar')
+@include('layouts.navbar')
 
-    <div class="content-wrapper">
 
-        @yield('content')
+@include('layouts.sidebar')
 
-    </div>
 
-    @include('partials.footer')
+<div class="content-wrapper">
+
+
+<section class="content p-3">
+
+
+@if(session('success'))
+
+<div class="alert alert-success">
+
+{{ session('success') }}
 
 </div>
 
-@include('partials.scripts')
+@endif
+
+
+@if(session('credentials'))
+
+<div class="alert alert-warning">
+
+<h5>Admin Created</h5>
+
+Email:
+{{ session('credentials')['email'] }}
+
+<br>
+
+Password:
+{{ session('credentials')['password'] }}
+
+</div>
+
+@endif
+
+
+@yield('content')
+
+
+</section>
+
+
+</div>
+
+
+</div>
+
+
+<script src="{{ asset('adminlte/plugins/jquery/jquery.min.js') }}"></script>
+
+<script src="{{ asset('adminlte/dist/js/adminlte.min.js') }}"></script>
+
 
 </body>
+
 </html>

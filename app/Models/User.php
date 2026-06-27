@@ -65,5 +65,9 @@ public function isStudent(): bool
 {
     return $this->hasRole('student');
 }
+    public function admin()
+{
+    return $this->hasOne(Admin::class);
+}
 }
 

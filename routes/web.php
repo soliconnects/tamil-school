@@ -1,8 +1,17 @@
 <?php
 
-use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\SuperAdmin\AdminController;
 
-Route::middleware(['auth'])->group(function () {
-    Route::get('/dashboard', [DashboardController::class, 'index'])
-        ->name('dashboard');
-});
+
+Route::middleware(['auth'])
+    ->prefix('super-admin')
+    ->name('super-admin.')
+    ->group(function()
+    {
+
+        Route::resource(
+            'admins',
+            AdminController::class
+        );
+
+    });
